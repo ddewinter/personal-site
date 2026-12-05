@@ -1,0 +1,70 @@
+---
+layout: base.njk
+---
+<section class="wrap hero">
+  <div>
+    <p class="eyebrow">{{ site.title }}</p>
+    <h1>Hi, I'm David. I build things and help people <em>actually use</em> AI.</h1>
+    <p class="lede">For 15+ years I've shipped products, led teams, and written a lot of code. These days I teach businesses to put AI to work on their real, everyday tasks, and I write here about what I'm learning along the way.</p>
+    <div class="actions">
+      <a class="btn" href="/projects/">See what I've built</a>
+      <a class="btn btn-ghost" href="/blog/">Read the blog →</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    {% image "src/assets/img/headshot.jpg", "David DeWinter, smiling, in a blue gingham shirt", "(min-width: 52rem) 22rem, 16rem", "", "eager" %}
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat"><strong>15+ years</strong><span>building and leading product</span></div>
+    <div class="stat"><strong>4.5M</strong><span>subscribers on the channel where I teach tech and AI</span></div>
+    <div class="stat"><strong>5–10 hrs</strong><span>a week saved for the teams I train</span></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Things I've built</h2>
+    <a href="/projects/">All projects →</a>
+  </div>
+  <div class="cards">
+    {%- for p in projects %}{% if p.featured %}
+    <article class="card">
+      <h3>{{ p.title }}</h3>
+      <p class="meta">{{ p.role }} · {{ p.years }}</p>
+      <p>{{ p.summary }}</p>
+      <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    </article>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Latest writing</h2>
+    <a href="/blog/">All posts →</a>
+  </div>
+  {%- set latest = collections.posts | limit(3) %}
+  {%- if latest.length %}
+  <ul class="post-list">
+    {%- for post in latest %}
+    <li><a href="{{ post.url }}">
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+      <div><h3>{{ post.data.title }}</h3>{% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}</div>
+    </a></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="muted">First posts coming soon.</p>
+  {%- endif %}
+</section>
+
+<section class="wrap section">
+  <div class="card" style="padding: 2.5rem; align-items: flex-start;">
+    <h2>Let's talk</h2>
+    <p class="lede" style="margin-bottom: 1.5rem;">Working on something where AI could save your team real time? Or just want to compare notes? I'd like to hear from you.</p>
+    <a class="btn" href="/contact/">Get in touch</a>
+  </div>
+</section>

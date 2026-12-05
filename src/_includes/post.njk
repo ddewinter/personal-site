@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+<article class="wrap post">
+  <header class="post-header">
+    <p class="back-link"><a href="/blog/">← All posts</a></p>
+    <h1>{{ title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+      <span aria-hidden="true">·</span> {{ content | readingTime }}
+    </p>
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+  <footer class="post-footer">
+    <p>Thanks for reading. If this sparked a thought, I'd love to hear it. <a href="/contact/?subject={{ ('Re: ' ~ title) | urlencode }}">Send me a note</a>.</p>
+  </footer>
+</article>

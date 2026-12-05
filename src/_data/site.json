@@ -1,0 +1,13 @@
+{
+  "name": "David DeWinter",
+  "title": "Product Leader, Builder, and AI Educator",
+  "description": "David DeWinter builds products, teaches people to use AI in their real work, and writes about what he's learning along the way.",
+  "url": "",
+  "email": "david@example.com",
+  "lang": "en",
+  "social": [
+    { "label": "LinkedIn", "url": "" },
+    { "label": "YouTube", "url": "" },
+    { "label": "GitHub", "url": "" }
+  ]
+}

@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: Blog
+description: Notes on AI, building products, and what David DeWinter is learning.
+permalink: /blog/
+---
+<div class="wrap page-head">
+  <h1>What I'm learning</h1>
+  <p class="lede">Practical notes on using AI for real work, building products, and the lessons I pick up along the way.</p>
+</div>
+
+<div class="wrap section" style="padding-top: 2rem;">
+  {%- if collections.posts.length %}
+  <ul class="post-list">
+    {%- for post in collections.posts %}
+    <li><a href="{{ post.url }}">
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+      <div><h3>{{ post.data.title }}</h3>{% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}</div>
+    </a></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="muted">No posts yet. Check back soon.</p>
+  {%- endif %}
+</div>

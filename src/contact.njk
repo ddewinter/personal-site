@@ -1,0 +1,62 @@
+---
+layout: base.njk
+title: Contact
+description: Get in touch with David DeWinter.
+permalink: /contact/
+---
+<div class="wrap page-head">
+  <h1>Say hello</h1>
+  <p class="lede">Questions, ideas, a project you'd like help with, or a reply to something I wrote. I read every message.</p>
+</div>
+
+<div class="wrap contact-grid section" style="padding-top: 2rem;">
+  <form class="form" id="contact-form" data-email="{{ site.email }}" novalidate>
+    <div class="field-row">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+        <p class="field-error" id="name-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+        <p class="field-error" id="email-error" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="subject">Subject</label>
+      <input id="subject" name="subject" type="text" required maxlength="150" aria-describedby="subject-error">
+      <p class="field-error" id="subject-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required maxlength="1500" aria-describedby="message-error"></textarea>
+      <p class="field-error" id="message-error" aria-live="polite"></p>
+    </div>
+    <button class="btn" type="submit">Open in my email app</button>
+    <p class="form-note">This opens your own email app with the message ready to go. Nothing is sent until you hit send there, and nothing is stored on this site.</p>
+    <p class="form-status" id="form-status" role="status"></p>
+  </form>
+
+  <aside class="contact-side">
+    <div class="card">
+      <h3>Prefer to email directly?</h3>
+      <p class="muted">If the button doesn't open an email app, copy my address and write from wherever you like.</p>
+      <p class="email-line">
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <button class="copy-btn" type="button" id="copy-email" data-email="{{ site.email }}">Copy</button>
+      </p>
+    </div>
+    <div class="card">
+      <h3>Good reasons to reach out</h3>
+      <ul>
+        <li>Training your team to use AI in real work</li>
+        <li>Product or AI workflow advice</li>
+        <li>Speaking and workshops</li>
+        <li>Feedback on a blog post</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<script src="/assets/js/contact.js" defer></script>

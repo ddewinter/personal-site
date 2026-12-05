@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: Projects
+description: Products, platforms, and teams David DeWinter has built.
+permalink: /projects/
+---
+<div class="wrap page-head">
+  <h1>What I've built</h1>
+  <p class="lede">A mix of products I've made myself, teams I've led, and the work I do now helping people get real value out of AI.</p>
+</div>
+
+<div class="wrap section" style="padding-top: 2rem;">
+  <div class="cards">
+    {%- for p in projects %}
+    <article class="card">
+      <h3>{{ p.title }}</h3>
+      <p class="meta">{{ p.role }} · {{ p.years }}</p>
+      <p>{{ p.summary }}</p>
+      <ul>{% for o in p.outcomes %}<li>{{ o }}</li>{% endfor %}</ul>
+      <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+      {%- if p.link %}<a class="project-link" href="{{ p.link }}">Learn more →</a>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</div>

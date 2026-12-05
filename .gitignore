@@ -1,0 +1,16 @@
+# Build output and dependencies
+_site/
+node_modules/
+
+# Private source materials: kept on this computer, never published
+David_DeWinter_Resume.pdf
+headshot-portrait.jpg
+writing-samples/
+
+# Design mockups: local only
+design-directions/
+
+# Local tooling
+.claude/
+.DS_Store
+Thumbs.db

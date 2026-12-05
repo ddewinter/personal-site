@@ -1,0 +1,69 @@
+---
+layout: base.njk
+title: About
+description: About David DeWinter, product leader, builder, and AI educator.
+permalink: /about/
+experience:
+  - role: Founder, AI training company
+    when: Aug 2025 – present
+    text: Training real estate developers, investors, and law firms to use Claude in their day-to-day work, and building the automations that replace rote data entry, analysis, and reporting.
+  - role: Technology educator, YouTube
+    when: Feb 2024 – present
+    text: Hosting technology and AI tutorials on a 4.5M-subscriber channel, reaching 100K+ views a week.
+  - role: Founder, rowing performance app
+    when: 2016 – present
+    text: Built and run a first-to-market app that helps rowing coaches capture and analyze performance, with 100% year-over-year retention across 35+ teams.
+  - role: Chief Product Officer, health-tech company
+    when: Oct 2022 – Nov 2023
+    text: Made Product a strategic pillar of the business while revenue grew from $17M to $35M.
+  - role: Product and engineering leader, Fortune 500 software company
+    when: 2009 – 2017
+    text: Led incubation teams on the company's flagship productivity apps; as an engineering manager, cut live-site incidents from 3–4 a week to 0.5 and moved to weekly releases.
+skills:
+  - Product strategy
+  - AI workflow design
+  - Full-stack development
+  - Mobile apps
+  - Team leadership and coaching
+  - Teaching and public speaking
+---
+<div class="wrap page-head">
+  <h1>Builder first, teacher always.</h1>
+</div>
+
+<div class="wrap about-grid">
+  <div>
+    <div class="prose">
+      <p>I'm David. I've spent more than 15 years on the line between building products and leading the people who build them. I started as an engineer at a Fortune 500 software company, moved into product and engineering leadership, and later served as Chief Product Officer at a health-tech company, where I helped turn Product from an order-taking team into one that owned outcomes.</p>
+      <p>Along the way I've never stopped building. Since 2016 I've run a rowing performance app that coaches rely on to capture and analyze workouts, and I designed its backend to handle 10,000 athletes in a single session.</p>
+      <p>Today most of my time goes to teaching. I train real estate developers, investors, and law firms to use AI in the work they already do, and I host technology and AI tutorials on a 4.5M-subscriber YouTube channel. The thing I care about most is practical value: a 10-hour research task down to one, three hours of weekly reporting down to ten minutes.</p>
+      <p>I'm also learning out loud. I've found the simple solution often beats the clever one, and the best way to understand a tool is to watch real people use it. I write about those lessons on the <a href="/blog/">blog</a>.</p>
+    </div>
+
+    <h2 style="margin-top: 3.5rem;">Experience</h2>
+    <ol class="timeline">
+      {%- for job in experience %}
+      <li>
+        <h3>{{ job.role }}</h3>
+        <span class="when">{{ job.when }}</span>
+        <p>{{ job.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+
+  <aside class="about-side">
+    {% image "src/assets/img/headshot.jpg", "Portrait of David DeWinter", "17rem" %}
+    <div>
+      <h3>Skills</h3>
+      <ul>{% for s in skills %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h3>Education</h3>
+      <ul>
+        <li>M.S., Computer Science<br>Neumont University, 2008</li>
+        <li>B.S., Computer Science<br>Neumont University, 2007</li>
+      </ul>
+    </div>
+  </aside>
+</div>
